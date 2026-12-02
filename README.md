@@ -37,15 +37,15 @@ Mathesis aggregates paper targets and existing shared requests in one task pool 
 
 ## Reading and materials
 
-[Paper site](https://papers.trureturing.org/10.5281-zenodo.23904481/) · [Frozen PDF](paper.pdf) · [Citation](CITATION.cff)
+[Paper site](https://papers.trureturing.org/10.5281-zenodo.23904481-the-2n-1-arc-minimum-in-koljancic-oblak-problem-1-8-p-759/) · [Frozen PDF](paper.pdf) · [Citation](CITATION.cff)
 
-[中文阅读](https://papers.trureturing.org/10.5281-zenodo.23904481/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/zh/) · [Read in English](https://papers.trureturing.org/10.5281-zenodo.23904481/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/en/)
+[中文阅读](https://papers.trureturing.org/10.5281-zenodo.23904481-the-2n-1-arc-minimum-in-koljancic-oblak-problem-1-8-p-759/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/zh/) · [Read in English](https://papers.trureturing.org/10.5281-zenodo.23904481-the-2n-1-arc-minimum-in-koljancic-oblak-problem-1-8-p-759/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/en/)
 
 [Proof contributions · 证明贡献](docs/layer-mathesis/CONTRIBUTE.md) · [Mathesis task pool · 总任务榜](https://mathesis-omega-research.apps.chrono-ai.fun/formalizations?view=list)
 
-[Slides](https://papers.trureturing.org/10.5281-zenodo.23904481/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/slides/) ([sources](books/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/slides/)) · [Videos](https://papers.trureturing.org/10.5281-zenodo.23904481/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/films/) ([sources](books/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/films/))
+[Slides](https://papers.trureturing.org/10.5281-zenodo.23904481-the-2n-1-arc-minimum-in-koljancic-oblak-problem-1-8-p-759/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/slides/) ([sources](books/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/slides/)) · [Videos](https://papers.trureturing.org/10.5281-zenodo.23904481-the-2n-1-arc-minimum-in-koljancic-oblak-problem-1-8-p-759/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/films/) ([sources](books/koljancic-oblak-2026-nssp-minimum-arcs-problem-1-8/films/))
 
-These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/10.5281-zenodo.23904481/mathesis-materials.json).
+These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/10.5281-zenodo.23904481-the-2n-1-arc-minimum-in-koljancic-oblak-problem-1-8-p-759/mathesis-materials.json).
 
 ## Book and formalization
 
