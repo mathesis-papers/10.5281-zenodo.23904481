@@ -1,0 +1,245 @@
+             The 2n − 1 arc minimum in Koljančić–Oblak,
+                        Problem 1.8 (p. 759)
+
+                       Haobo Ma                             Wenlin Zhang
+              ChronoAI Pte Ltd, Singapore            National University of Singapore
+                                                      ChronoAI Pte Ltd, Singapore
+
+                                       November 2, 2026
+
+
+                                            Abstract
+         Koljančić–Oblak’s Problem 1.8, Electronic Journal of Linear Algebra 42 (2026),
+     p. 759, has an aﬃrmative answer: the minimum number of arcs in an n-vertex digraph
+     requiring the nonsymmetric strong spectral property is 2n − 1 for every n ≥ 1. By their
+     identiﬁcation with Arav et al.’s Problem 6.2, this also gives the minimum 2n − 1 of
+     nonzero entries in a zero–nonzero pattern requiring the similarity-transversality property
+     (STP). We give a self-contained exposition of the centralizer–incidence proof formalized
+     in Lean [3]. More generally, every real matrix with this property and with c weak
+     support components has at least 2n − c nonzero entries. For connected supports, even
+     allowing one such matrix forces 2n − 1 arcs. Together with the endpoint-looped double
+     path of Koljančić–Oblak, this also answers both questions in their Problem 2.9 (p. 764).
+     The endpoint construction is prior work.
+
+
+1    The question and its quantiﬁers
+Koljančić–Oblak [1, Problem 1.8, p. 759] ask for the least number of arcs in an n-vertex
+digraph requiring nSSP. We prove that the answer is 2n − 1, including n = 1. Their p. 759
+identiﬁes this question as an equivalent reformulation of Arav et al.’s Problem 6.2 [4]. Their
+p. 756 cites the same work for the equivalence of nSSP and the similarity-transversality
+property (STP). Thus the theorem also answers that zero–nonzero pattern question; the
+problem number and equivalence here follow the identiﬁcation in [1, pp. 756, 759]. Here arcs
+are ordered pairs in [n]×[n], loops count once, and parallel arcs are absent. For E ⊆ [n]×[n],
+put
+                       M(E) = {A ∈ Rn×n : aij ̸= 0 ⇐⇒ (i, j) ∈ E}.
+A real matrix A has nSSP if
+               A ◦ X = 0,       AX T = X T A         =⇒   X=0         (X ∈ Rn×n ).                (1)
+There is no additional diagonal or trace condition. A support requires nSSP if every A ∈
+M(E) has it; it allows nSSP if at least one does. These are the conventions of [1, Deﬁnitions
+1.1 and 1.3]. Signs and nonzero arc weights are unrestricted throughout.
+Theorem 1. For every n ≥ 1, the minimum of |E| over supports requiring nSSP is 2n − 1.
+The same minimum is 2n − 1 when E is restricted to strongly connected supports, whether it
+is required to require nSSP or merely to allow it.
+    The universal requiring result is the theorem encoded by result in [3]. The argument
+below also makes its connected-allowing consequence explicit. This exposition combines that
+centralizer proof with the source’s endpoint construction.
+
+                                                 1
+2    A centralizer inside the directed cycle space
+Let Z(A) = {F : AF = F A} be the real centralizer. Write m = |E| and let B ∈ Rn×m be
+the signed incidence matrix whose column for (i, j) is ej − ei . A loop therefore contributes
+a zero column.
+Lemma 2. Every real n × n matrix satisﬁes dimR Z(A) ≥ n.
+Proof. Give V = Rn its R[t]-module structure t · v = Av. The cyclic decomposition the-
+orem for ﬁnitely generated torsion modules over the principal ideal domain R[t] writes
+       ⊕                    ∑
+V ≃      r R[t]/(pr ), with  r deg pr = n. On each summand, multiplication by an arbi-
+trary residue class commutes with multiplication by t. Extending it by zero on the other
+                                                                   ⊕
+summands gives commuting real linear maps. The resulting map r R[t]/(pr ) −→ Z(A) is
+injective: on the rth summand its value at the residue class of 1 recovers the multiplier. Its
+domain has real dimension n.
+
+Theorem 3. If A ∈ M(E) has nSSP and E has c weak components, including isolated
+vertices, then
+
+               n ≤ dimR Z(A) ≤ dim ker B = m − n + c,                       m ≥ 2n − c.   (2)
+
+Proof. Deﬁne the linear map
+
+                         TA : Z(A) −→ RE ,             (TA F )(i,j) = aij fji .
+
+If TA F = 0, then A ◦ F T = 0, including the entries outside E. Since AF = F A, apply (1) to
+X = F T to obtain F = 0. Thus TA is injective. For each vertex v,
+                              ∑               ∑
+                (BTA F )v =       aiv fvi −       avj fjv = (F A)vv − (AF )vv = 0.
+                              i               j
+
+Hence TA (Z(A)) ⊆ ker B. Finally, ker B T consists exactly of functions constant on each weak
+component: its equation on arc (i, j) is pj − pi = 0. It has dimension c, so rank B = n − c
+and dim ker B = m − n + c. Lemma 2 ﬁnishes the proof.
+
+Corollary 4. A weakly connected support allowing nSSP has at least 2n − 1 arcs. Con-
+sequently no sign pattern on a weakly connected support with at most 2n − 2 nonzero po-
+sitions allows nSSP. If a connected nSSP matrix has exactly 2n − 1 nonzero entries, then
+dim Z(A) = n and TA : Z(A) → ker B is an isomorphism.
+Proof. Set c = 1 in (2). A matrix in any sign class is still a matrix with that exact support.
+In the equality case both inequalities in (2) are equalities; the injective map TA has domain
+and codomain of the same dimension.
+
+
+3    Why universal requiring supports are connected
+We supply the connectivity step rather than assuming it.
+Lemma 5. Every ﬁnite real exact support containing a loop has a realization with eigenvalue
+1.
+Proof. Choose a loop (r, r) and let N have entry 1 at every support position except (r, r),
+and entry 0 elsewhere. Set A(ϵ, t) = ϵN + ter eT
+                                               r . The determinant is aﬃne in t:
+
+                    det(I − A(ϵ, t)) = u(ϵ) − tv(ϵ),            u(0) = v(0) = 1.
+
+                                                   2
+Here u(ϵ) = det(I −ϵN ) and v(ϵ) is the (r, r) cofactor of I −ϵN , including the empty cofactor
+1 for a one-vertex support. These are real polynomials. For suﬃciently small nonzero real
+ϵ, both remain nonzero. Taking t = u(ϵ)/v(ϵ) gives precisely the required support and
+det(I − A) = 0.
+
+Lemma 6. A support on a nonempty vertex set requiring nSSP is weakly connected.
+
+Proof. Each weak component must contain a loop. Otherwise its diagonal indicator matrix
+F is nonzero, commutes with every realization A, and satisﬁes A ◦ F T = 0, contradicting
+nSSP. If there are two or more components, partition them into two nonempty groups. Each
+group contains a loop. By Lemma 5, choose exact-support matrices C, D on the two groups,
+both with eigenvalue 1. Choose nonzero real vectors u, v with Cu = u and v T D = v T . Then,
+for                             (     )             (        )
+                                  C 0                 0 uv T
+                           A=            ,     F =             ,
+                                  0 D                 0 0
+
+one has AF = F A and F ̸= 0. Since there are no arcs between the groups, A ◦ F T = 0. This
+contradicts the requirement for this realization.
+
+    The distinction from allowing is essential: diag(1, 2) has nSSP and two arcs, while its
+disconnected support does not require nSSP, as the realization I2 shows. In particular the
+connected-support qualiﬁcation in Corollary 4 cannot be removed.
+
+
+4    The sharp example, with its arbitrary-weight proof
+Let Pn,{1} have both arcs between consecutive vertices and the single loop (1, 1). It has
+2(n − 1) + 1 = 2n − 1 arcs and is strongly connected, with the usual length-zero-path
+convention at n = 1. The fact that this support requires nSSP is [1, Theorem 5.5 with m = 1,
+p. 771; Remark 2.10(A), p. 764]. Here is a direct proof, using the odd-oﬀset propagation
+also present in [3].
+
+Lemma 7. Every real matrix with exact support Pn,{1} has nSSP.
+
+Proof. The case n = 1 is immediate. Otherwise write a11 = d ̸= 0, ai,i+1 = ui ̸= 0 and
+ai+1,i = ℓi ̸= 0 for 1 ≤ i < n; all other entries vanish. Let AF = F A and A ◦ F T = 0. Then
+f11 = 0 and fi,i+1 = fi+1,i = 0. Use zero entries outside the index interval [1, n], and put
+ℓn = 0.
+    We ﬁrst prove that every entry at odd distance from the diagonal is zero. The ﬁrst oﬀ-
+diagonals already vanish. Suppose k ≥ 3 is odd and all smaller odd oﬀsets vanish. In the
+(i + 1, i + k) entry of AF = F A, both diagonal coeﬃcients of A are zero. The terms at oﬀset
+k − 2 vanish, leaving
+
+                          ℓi fi,i+k = ℓi+k fi+1,i+k+1    (1 ≤ i ≤ n − k).                        (3)
+
+Starting with i = n−k, the right side is zero. Descend in i and use ℓi ̸= 0 to obtain the entire
+upper oﬀset k. Applying the same argument to (AT , F T ) proves the lower oﬀset. Induction
+establishes the claim.
+    It follows that the ﬁrst column of F is zero. Its ﬁrst entry is already zero, and all even-
+indexed entries have odd oﬀset. For odd i ≥ 3, the (i, 1) equation of AF = F A reduces to
+0 = dfi1 : the neighboring entries in column 1 and fi2 have odd oﬀset, and aii = 0. Thus these
+entries also vanish. Finally, the vectors e1 , Ae1 , . . . , An−1 e1 form a basis: Ak e1 is supported
+on the ﬁrst k + 1 coordinates and its (k + 1)st coordinate is ℓ1 · · · ℓk ̸= 0. Since F commutes
+with A and F e1 = 0, it kills this basis, so F = 0. Setting F = X T proves (1).
+
+                                                  3
+Proof of Theorem 1. By Lemma 6, a requiring support is weakly connected. Corollary 4
+gives its lower bound 2n − 1. Lemma 7 supplies equality at the same order n. For the two
+strongly connected variants, the lower bound follows already from connected allowing, while
+the same path provides attainment and even the stronger requiring property.
+
+
+5    Source coverage and veriﬁcation scope
+The following table distinguishes consequences of this proof from earlier results and questions
+outside its scope. All locators in the ﬁrst column refer to the journal version [1] unless
+speciﬁed.
+
+Source item                        Coverage
+Problem 1.8, p. 759                Proved: the requiring minimum is 2n − 1.
+Problem 2.9, p. 764, both ques-    Proved: both strongly connected minima (requiring and allowing)
+tions                              are 2n − 1.
+Theorem 2.7(B), p. 763             Generalized: any weakly connected support with at most 2n−2 arcs
+                                   fails to allow nSSP, not just supports over trees.
+Remark 2.8, p. 764                 Its ﬁnite-order requiring conclusions follow for every positive order.
+Theorem 5.5, p. 771; Remark        Prior construction credited; the endpoint-loop case is proved above.
+2.10(A), p. 764                    Other initial loop segments are not rederived.
+Problem 1.6, p. 757                Full require/allow/not-allow trichotomy not covered.             Prior
+                                   allow/not-allow classiﬁcation: [2, Theorem 6.1].
+Question 5.11, p. 776              Prior aﬃrmative proof: [2, Corollary 6.2], for even n and every
+                                   nonempty L.
+Arav et al. [4], Problem 6.2, as   Proved: the minimum number of nonzero entries in a zero–nonzero
+identiﬁed in [1, p. 759]           pattern requiring STP is 2n − 1; the equivalence with nSSP is
+                                   recorded in [1, p. 756].
+Arav et al. [4], Problems 6.1      Prior negative answers: Example 1.7 disproves the unrestricted sign
+and 6.5, as identiﬁed in [1,       minimum in 6.1; p. 757 disproves 6.5.
+pp. 757–759]
+Arav et al. [4], Problem 6.3, as   General sign-pattern allowability classiﬁcation not covered here; [1,
+identiﬁed in [1, p. 763]           Theorem 2.7] gives particular obstructions.
+
+The connected sign-pattern consequence is Corollary 4, not a repair of the unrestricted sign
+question: its four-entry counterexample in [1, Example 1.7] is disconnected. The allow/not-
+allow classiﬁcation in [2] is a dated public mathematical note, not a journal publication. Its
+statements are credited here rather than presented as new consequences of our bound. The
+classiﬁcation of all equality supports is not established here.
+
+Formal correspondence. Every link below points directly to the same pinned Lean ﬁle at
+commit cc684e6326490f9173bfefcadb0294ee6ccbb0b5. All declaration names have names-
+pace D5.S3.Combinatorics.SpectralGraph.KoljancicOblakMinimumArcs.
+
+Lean declaration                                            Mathematical statement
+nssp_centralizer_cycle_bound                                n+rank B ≤ |E| for any real exact-support
+                                                            nSSP matrix.
+nssp_arc_bound_of_connected                                 |E| ≥ 2n − 1 for a connected support allow-
+                                                            ing nSSP.
+requires_connected                                          A requiring support is weakly connected.
+endpoint_requires, endpoint_attainment                      The endpoint-looped double path requires
+                                                            nSSP and has 2n − 1 arcs.
+result                                                      The universal all-positive-order requiring
+                                                            minimum.
+
+
+                                                    4
+The main theorem and its mathematical deductions have written proofs above. The c-
+component form, the equality isomorphism and the explicit source-coverage corollaries are
+written deductions; they are not additional named declarations in that ﬁle. The accompa-
+nying verify.py checks ﬁnite integer matrices by exact rational and ﬁnite-ﬁeld arithmetic.
+Its ﬁnite ranges are stated in verification.json; the universal statements follow from the
+proofs, not from those samples.
+
+
+References
+[1] S. Koljančić and P. Oblak, Combinatorial aspects of the nonsymmetric strong spec-
+    tral property for graphs, Electronic Journal of Linear Algebra 42 (2026), 755–779.
+    doi:10.13001/ela.2026.10523. Versioned preprint: arXiv:2604.21552v1.
+
+[2] Carptopus, Spectral separation and the non-symmetric strong spectral property for looped
+    double paths, MathExplore Notes, v0.1-beta, 19 August 2026, Theorem 6.1 and Corollary
+    6.2. Commit-pinned mathematical text.
+
+[3] KoljancicOblakMinimumArcs,         in         trureturing,                        commit
+    cc684e6326490f9173bfefcadb0294ee6ccbb0b5, Lean source.
+
+[4] M. Arav, F. J. Hall, H. van der Holst, Z. Li, A. Mathivanan, J. Pan, H. Xu and Z. Yang,
+    Advances on similarity via transversal intersection of manifolds, Linear Algebra and its
+    Applications 721 (2025), 102–121. doi:10.1016/j.laa.2024.05.013.
+
+© 2026 Haobo Ma and Wenlin Zhang. This note is licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0).
+
+
+
+
+                                              5
+
